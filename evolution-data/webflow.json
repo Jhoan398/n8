@@ -1,0 +1,53 @@
+{
+    "nodes": [
+      {
+        "parameters": {
+          "path": "/webhook/whatsapp",
+          "options": {}
+        },
+        "id": "Webhook",
+        "name": "Webhook WhatsApp",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 1,
+        "position": [
+          300,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "resource": "message",
+          "operation": "send",
+          "to": "={{$json[\"message\"][\"from\"]}}",
+          "message": "={{\"Recibí: \" + $json[\"message\"][\"body\"]}}"
+        },
+        "id": "SendMessage",
+        "name": "Send WhatsApp Message",
+        "type": "n8n-nodes-evolution-api.evolutionApi",
+        "typeVersion": 1,
+        "position": [
+          600,
+          300
+        ],
+        "credentials": {
+          "evolutionApiApi": {
+            "id": "YOUR_CREDENTIAL_ID",
+            "name": "YOUR_CREDENTIAL_NAME"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Webhook WhatsApp": {
+        "main": [
+          [
+            {
+              "node": "Send WhatsApp Message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
